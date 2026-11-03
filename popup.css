@@ -1,0 +1,163 @@
+/* VOID 风格：直角、2px 黑边、无阴影，悬浮只换边框与文字颜色 */
+:root {
+  --fg: #222;
+  --bg: #fff;
+  --line: rgba(0, 0, 0, 0.86);
+  --line-soft: rgba(0, 0, 0, 0.12);
+  --accent: #bd6262;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #dfdfdf;
+    --bg: #1a1a1a;
+    --line: rgba(255, 255, 255, 0.18);
+    --line-soft: rgba(255, 255, 255, 0.08);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 340px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px/1.6 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.wrap {
+  padding: 12px;
+}
+
+.bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 2px solid var(--line);
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.site {
+  font-size: 11px;
+  opacity: 0.6;
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.view {
+  display: none;
+}
+
+.view.show {
+  display: block;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--fg);
+  background: transparent;
+  border: 2px solid var(--line-soft);
+  border-radius: 0;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  border-color: var(--line);
+  color: var(--accent);
+  outline: none;
+}
+
+.btn.primary {
+  border-color: var(--line);
+}
+
+.btn.ghost {
+  border-color: transparent;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.row .btn {
+  margin: 0;
+}
+
+.field {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+
+.field input,
+.field select {
+  display: block;
+  width: 100%;
+  margin-top: 3px;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--fg);
+  background: transparent;
+  border: 2px solid var(--line-soft);
+  border-radius: 0;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--line);
+}
+
+.status {
+  min-height: 16px;
+  margin: 8px 0 0;
+  font-size: 11px;
+  word-break: break-all;
+  opacity: 0.75;
+}
+
+.status.err {
+  color: #ff5268;
+  opacity: 1;
+}
+
+.status.ok {
+  color: #2f8f4e;
+  opacity: 1;
+}
+
+.hint {
+  margin: 10px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+  opacity: 0.5;
+}

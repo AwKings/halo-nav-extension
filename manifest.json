@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "VOID Nav 管理扩展",
+  "short_name": "VOID Nav",
+  "version": "1.0.0",
+  "description": "把当前网页一键收进 VOID 导航页（Halo 主题 theme-void-nav）。移植自 van-nav-extension。",
+  "author": "AwKings",
+  "homepage_url": "https://github.com/AwKings/halo-nav-extension",
+  "permissions": ["storage", "tabs", "activeTab", "contextMenus"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "VOID Nav",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

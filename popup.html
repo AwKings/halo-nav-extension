@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VOID Nav</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+  <main class="wrap">
+    <header class="bar">
+      <span class="brand">VOID NAV</span>
+      <span class="site" id="site-label">未配置</span>
+    </header>
+
+    <section class="view show" id="view-main">
+      <button class="btn primary" id="btn-add">添加到导航</button>
+      <button class="btn" id="btn-open">打开导航页</button>
+      <button class="btn" id="btn-admin">打开后台</button>
+      <button class="btn ghost" id="btn-settings">设置</button>
+      <p class="status" id="status-main"></p>
+    </section>
+
+    <section class="view" id="view-add">
+      <label class="field">名称
+        <input type="text" id="f-name" placeholder="站点名称" />
+      </label>
+      <label class="field">网址
+        <input type="text" id="f-url" placeholder="https://" />
+      </label>
+      <label class="field">图标
+        <input type="text" id="f-logo" placeholder="可留空，自动用网页图标" />
+      </label>
+      <label class="field">描述
+        <input type="text" id="f-desc" placeholder="一句话描述" />
+      </label>
+      <label class="field">分组
+        <select id="f-group"></select>
+      </label>
+      <label class="field">或新建分组
+        <input type="text" id="f-newgroup" placeholder="填写则新建分组，忽略上面的选择" />
+      </label>
+      <div class="row">
+        <button class="btn primary" id="btn-save">保存</button>
+        <button class="btn ghost" id="btn-cancel">返回</button>
+      </div>
+      <p class="status" id="status-add"></p>
+    </section>
+
+    <section class="view" id="view-settings">
+      <label class="field">站点地址
+        <input type="text" id="s-base" placeholder="https://nav.example.com" />
+      </label>
+      <label class="field">个人令牌（PAT）
+        <input type="password" id="s-pat" placeholder="pat_..." />
+      </label>
+      <label class="field">ConfigMap
+        <input type="text" id="s-cm" placeholder="theme-void-nav-configmap" />
+      </label>
+      <label class="field">主题名
+        <input type="text" id="s-theme" placeholder="theme-void-nav" />
+      </label>
+      <div class="row">
+        <button class="btn primary" id="btn-save-settings">保存</button>
+        <button class="btn" id="btn-test">测试连接</button>
+        <button class="btn ghost" id="btn-back">返回</button>
+      </div>
+      <p class="status" id="status-settings"></p>
+      <p class="hint">令牌在 Halo 后台「个人中心 → 个人令牌」创建，角色选超级管理员。</p>
+    </section>
+  </main>
+  <script src="popup.js"></script>
+</body>
+
+</html>
