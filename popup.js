@@ -157,6 +157,7 @@ async function openAddView(prefill) {
   const usable = tab && tab.url && !tab.url.startsWith(selfUrl);
   $("f-name").value = (usable && tab.title) || "";
   $("f-url").value = (usable && tab.url) || "";
+  $("f-url-lan").value = "";
   $("f-logo").value = (usable && tab.favIconUrl) || "";
   $("f-desc").value = (usable && tab.title) || "";
   $("f-newgroup").value = "";
@@ -183,6 +184,7 @@ async function handleSave() {
   const status = $("status-add");
   const name = $("f-name").value.trim();
   const url = $("f-url").value.trim();
+  const urlLan = $("f-url-lan").value.trim();
   const logo = $("f-logo").value.trim();
   const desc = $("f-desc").value.trim();
   const groupName = $("f-group").value;
@@ -208,7 +210,7 @@ async function handleSave() {
       }
       if (!Array.isArray(group.sites)) group.sites = [];
       if (group.sites.some((s) => s.url === url)) return false;
-      group.sites.push({ name, url, desc, logo, badge: "" });
+      group.sites.push({ name, url, url_lan: urlLan, desc, logo, badge: "" });
       return true;
     });
     if (!changed) {
